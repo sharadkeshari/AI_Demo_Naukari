@@ -2,24 +2,37 @@
 
 # we need docker, google cloud login, google cloud plugin
 
+python -m venv .deployment-venv
+
+source .deployment-venv/Scripts/activate
+
+pip install -r requirements.txt
 
 docker
 gcloud ( use this url to download if commond not found https://docs.cloud.google.com/sdk/docs/install-sdk)
 
 touch app/__init__.py app/main.py app/llm.py
+touch app/static/index.html tests/test_api.py
+touch requirements.txt .env .env.example .gitignore
 
-docker build --platform linux/amd64 \
-  -t genai-class-app:v1 .
+touch Dockerfile .dockerignore
 
 
-docker run -d --name genai-class-container \
-  --platform linux/amd64 \
-  -p 8181:8080 --env-file .env genai-class-app:v1
+uvicorn app.main:app --reload --port 8080
+
+
+docker build --platform linux/amd64 -t genai-class-app:v1 .
+
+
+docker run -d --name genai-class-container --platform linux/amd64 -p 8181:8080 --env-file .env genai-class-app:v1
+
 
 
 
 
 code ---> image ----> publish 
+
+gcloud auth login
 
 
 export PROJECT_ID="jupyter-last-sheet"
@@ -68,4 +81,20 @@ export SECRET_NAME="genai-class-openai-key"
 
 gcloud iam service-accounts create "$RUNTIME_SA" \
   --display-name="GenAI Demo Runtime" --project="$PROJECT_ID"
+
+
+  ![alt text](image.png)
+
+
+# don't make your application public unless needed, but put best security practices
+
+check -> https://github.com/rahul8879/deployment_live_cn/tree/main for more
+
+
+team -> https://github.com/rahul8879/coding_ninja_genai
+
+## be expert in rag and NLP design, Agentic design patterns get better at that, learn how to deploy things
+
+naive rag, => agentic rag
+retreival pipelines, evaluating, observability
 
