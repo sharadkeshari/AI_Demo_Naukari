@@ -1,0 +1,14 @@
+# Write the planning prompt below.
+#
+# It must instruct the model to:
+# - Break the user's research question into a short, ordered list of plan
+#   steps (one step per line), not answer the question itself.
+# - Include a step whose text is literally "Search notes" (this exact
+#   phrase, case-insensitive is fine) whenever answering the question could
+#   depend on facts that might be recorded in the user's saved notes.
+# - Omit that step for questions that are purely conversational or general
+#   and clearly do not depend on any saved note.
+# - Output only the plan steps, one per line, with no extra commentary,
+#   numbering style requirements, or preamble.
+#
+# Delete these comments and write your prompt below.

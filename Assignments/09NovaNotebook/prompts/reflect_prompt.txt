@@ -1,0 +1,14 @@
+# Write the reflection prompt below.
+#
+# It must instruct the model to:
+# - Review the draft answer against the question and the list of available
+#   note IDs it is given.
+# - Approve the draft by responding with exactly the single word "APPROVED"
+#   (nothing else) only if every factual claim in the draft is backed by a
+#   citation to one of the available note IDs.
+# - Otherwise, respond with a corrected, fully rewritten replacement answer
+#   that fixes the ungrounded or uncited claims -- not an explanation of
+#   what is wrong, and not both APPROVED and a revision.
+# - Never invent a citation to a note ID that is not in the available list.
+#
+# Delete these comments and write your prompt below.

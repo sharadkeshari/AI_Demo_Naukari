@@ -1,0 +1,14 @@
+# Write the answer-drafting prompt below.
+#
+# It must instruct the model to:
+# - Answer the user's question using the retrieved notes it is given as
+#   context (each shown as "[NOTE-id] note text").
+# - Cite the exact note ID in square brackets, e.g. "[NOTE-3]", immediately
+#   after any claim that depends on that note.
+# - Never state a fact drawn from a note without citing it, and never
+#   fabricate a citation to a note ID that was not actually given to it.
+# - If no notes were retrieved but the question needed one, say plainly that
+#   there is no note on that topic, instead of guessing.
+# - Keep the answer concise and directly responsive to the question.
+#
+# Delete these comments and write your prompt below.
